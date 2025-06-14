@@ -50,3 +50,63 @@ function hideVideos() {
     }
   });
 }
+
+// === Tracking watch time ===
+let watchTimer = null;
+let watchStart = null;
+let currentVideoId = null;
+
+function getVideoIdFromUrl() {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get('v');
+}
+
+function startWatchTimer() {
+  if (watchTimer !== null) return;
+
+  watchStart = Date.now();
+  watchTimer = setInterval(() => {
+    const elapsed = Date.now() - watchStart;
+    chrome.storage.local.get(['watchTime'], (result) => {
+      const previous = result.watchTime || 0;
+      chrome.storage.local.set({ watchTime: previous + elapsed });
+    });
+    clearInterval(watchTimer);
+    watchTimer = null;
+  }, 15000); // save every 15 seconds
+}
+
+function stopWatchTimer() {
+  if (watchTimer !== null) {
+    clearInterval(watchTimer);
+    watchTimer = null;
+  }
+  if (watchStart !== null) {
+    const elapsed = Date.now() - watchStart;
+    chrome.storage.local.get(['watchTime'], (result) => {
+      const previous = result.watchTime || 0;
+      chrome.storage.local.set({ watchTime: previous + elapsed });
+    });
+    watchStart = null;
+  }
+}
+
+// Observe when video element starts playing
+const observer = new MutationObserver(() => {
+  const video = document.querySelector('video');
+  const newVideoId = getVideoIdFromUrl();
+
+  if (video && newVideoId !== currentVideoId) {
+    currentVideoId = newVideoId;
+    stopWatchTimer(); // stop timer for old video
+    startWatchTimer(); // start new timer
+  }
+
+  if (!video) stopWatchTimer();
+});
+observer.observe(document.body, { childList: true, subtree: true });
+
+chrome.storage.local.get(['flaggedCount'], (result) => {
+  const current = result.flaggedCount || 0;
+  chrome.storage.local.set({ flaggedCount: current + 1 });
+});
