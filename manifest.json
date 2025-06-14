@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SynapSafe",
-  "version": "0.1",
+  "version": "0.2",
   "description": "Track and reduce exposure to brainrot content. Stay focused, stay safe.",
   "action":{
     "default_popup": "popup.html"
