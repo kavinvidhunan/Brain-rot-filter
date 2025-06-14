@@ -33,6 +33,7 @@ const brainrotWords = [
 function containsBrainrot(title) {
   title = title.toLowerCase();
   return brainrotWords.some(word => title.includes(word));
+  
 }
 
 function hideVideos() {
@@ -41,9 +42,20 @@ function hideVideos() {
     const titleElement = video.querySelector('#video-title');
     if (titleElement) {
       const titleText = titleElement.textContent || '';
+
       if (containsBrainrot(titleText)) {
-        video.style.display = 'none'; // Hide the video
-        console.log('Hiding video with title:', titleText);
+        // Only count and hide if not already flagged
+        if (!video.hasAttribute('data-brainrot-flagged')) {
+          video.style.display = 'none';
+          video.setAttribute('data-brainrot-flagged', 'true'); // Mark as flagged
+          console.log('Hiding video with title:', titleText);
+
+          // Increment videoCount
+          chrome.storage.local.get(['videoCount'], (data) => {
+            const count = data.videoCount || 0;
+            chrome.storage.local.set({ videoCount: count + 1 });
+          });
+        }
       } else {
         video.style.display = ''; // Show if not flagged
       }
@@ -51,62 +63,48 @@ function hideVideos() {
   });
 }
 
+
 // === Tracking watch time ===
-let watchTimer = null;
 let watchStart = null;
-let currentVideoId = null;
+let timerInterval = null;
 
-function getVideoIdFromUrl() {
-  const urlParams = new URLSearchParams(window.location.search);
-  return urlParams.get('v');
-}
-
-function startWatchTimer() {
-  if (watchTimer !== null) return;
+function startWatchTimeTracker() {
+  if (watchStart !== null) return;
 
   watchStart = Date.now();
-  watchTimer = setInterval(() => {
-    const elapsed = Date.now() - watchStart;
-    chrome.storage.local.get(['watchTime'], (result) => {
-      const previous = result.watchTime || 0;
-      chrome.storage.local.set({ watchTime: previous + elapsed });
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - watchStart) / 1000 / 60); // in minutes
+    chrome.storage.local.get(['ytTimeToday'], (data) => {
+      const previous = data.ytTimeToday || 0;
+      chrome.storage.local.set({ ytTimeToday: previous + elapsed });
     });
-    clearInterval(watchTimer);
-    watchTimer = null;
-  }, 15000); // save every 15 seconds
+    watchStart = Date.now(); // reset start point
+  }, 15000); // updates every 15 seconds
 }
 
-function stopWatchTimer() {
-  if (watchTimer !== null) {
-    clearInterval(watchTimer);
-    watchTimer = null;
+function stopWatchTimeTracker() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
   }
   if (watchStart !== null) {
-    const elapsed = Date.now() - watchStart;
-    chrome.storage.local.get(['watchTime'], (result) => {
-      const previous = result.watchTime || 0;
-      chrome.storage.local.set({ watchTime: previous + elapsed });
+    const elapsed = Math.floor((Date.now() - watchStart) / 1000 / 60); // in minutes
+    chrome.storage.local.get(['ytTimeToday'], (data) => {
+      const previous = data.ytTimeToday || 0;
+      chrome.storage.local.set({ ytTimeToday: previous + elapsed });
     });
     watchStart = null;
   }
 }
 
-// Observe when video element starts playing
+// Detect video element presence
 const observer = new MutationObserver(() => {
   const video = document.querySelector('video');
-  const newVideoId = getVideoIdFromUrl();
-
-  if (video && newVideoId !== currentVideoId) {
-    currentVideoId = newVideoId;
-    stopWatchTimer(); // stop timer for old video
-    startWatchTimer(); // start new timer
+  if (video && video.duration > 0) {
+    startWatchTimeTracker();
+  } else {
+    stopWatchTimeTracker();
   }
-
-  if (!video) stopWatchTimer();
 });
 observer.observe(document.body, { childList: true, subtree: true });
-
-chrome.storage.local.get(['flaggedCount'], (result) => {
-  const current = result.flaggedCount || 0;
-  chrome.storage.local.set({ flaggedCount: current + 1 });
-});
+setInterval(hideVideos, 1000);
