@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "SynapSafe",
+  "version": "0.1",
+  "description": "Track and reduce exposure to brainrot content. Stay focused, stay safe.",
+  "action":{
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "content_scripts": [
+    {
+        "matches": ["*://www.youtube.com/*"],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+    }
+  ]
+}
+
