@@ -29,7 +29,7 @@ const brainrotWords = [
   'skibidi', 'rizz', 'fanum tax', 'sigma', 'npc', 'cap', 'gyatt',
   'ratioed', 'pov', 'sus', 'finsta', 'fyp', 'simp', 'stan', 'yeet',
   'bussin', 'flex', 'thirst trap', 'ghosting', 'clout',
-  'brainrot', 'memes', 'sussy', 'drip'
+  'brainrot', 'memes', 'sussy', 'drip', 'Brain rot', 'Brainrot', 'brain rot', 'toilet', 'DaFuqBoom'
 ];
 
 // --- UTILITY: Check if title contains brainrot keywords ---
