@@ -29,7 +29,7 @@ const brainrotWords = [
   'skibidi', 'rizz', 'fanum tax', 'sigma', 'npc', 'cap', 'gyatt',
   'ratioed', 'pov', 'sus', 'finsta', 'fyp', 'simp', 'stan', 'yeet',
   'bussin', 'flex', 'thirst trap', 'ghosting', 'clout',
-  'brainrot', 'memes', 'sussy', 'drip', 'Brain rot', 'Brainrot', 'brain rot', 'toilet', 'DaFuqBoom'
+  'brainrot', 'memes', 'sussy', 'drip', 'Brain rot', 'Brainrot', 'brain rot', 'toilet', 'DaFuqBoom', 'Tung', 'Sahur'
 ];
 
 // --- UTILITY: Check if title contains brainrot keywords ---
@@ -100,6 +100,7 @@ setInterval(() => {
   });
 }, 60000); // Add 1 minute every 60 seconds of activity
 
+// Reset YouTube time
 document.getElementById('resetTimeBtn').addEventListener('click', () => {
   chrome.storage.local.set({
     ytTimeToday: 0,
@@ -110,9 +111,24 @@ document.getElementById('resetTimeBtn').addEventListener('click', () => {
   });
 });
 
-// (Optional) Show current time when popup opens
-chrome.storage.local.get(['ytTimeToday'], (data) => {
-  const ytTime = data.ytTimeToday || 0;
-  document.getElementById('timeDisplay').textContent = `Today's time: ${ytTime} min`;
+// Reset flagged videos
+document.getElementById('resetVideosBtn').addEventListener('click', () => {
+  chrome.storage.local.set({ videoCount: 0 }, () => {
+    console.log('Flagged videos reset to 0');
+    document.getElementById('videoCountDisplay').textContent = "Flagged videos: 0";
+
+    // Send message to content script to unhide all
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      chrome.tabs.sendMessage(tabs[0].id, { action: "resetVideos" });
+    });
+  });
 });
 
+// Show current stats when popup opens
+chrome.storage.local.get(['ytTimeToday', 'videoCount'], (data) => {
+  const ytTime = data.ytTimeToday || 0;
+  const flagged = data.videoCount || 0;
+
+  document.getElementById('timeDisplay').textContent = `Today's time: ${ytTime} min`;
+  document.getElementById('videoCountDisplay').textContent = `Flagged videos: ${flagged}`;
+});
