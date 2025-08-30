@@ -99,3 +99,20 @@ setInterval(() => {
     });
   });
 }, 60000); // Add 1 minute every 60 seconds of activity
+
+document.getElementById('resetTimeBtn').addEventListener('click', () => {
+  chrome.storage.local.set({
+    ytTimeToday: 0,
+    lastRecordedDate: new Date().toDateString()
+  }, () => {
+    console.log('YouTube time reset to 0');
+    document.getElementById('timeDisplay').textContent = "Today's time: 0 min";
+  });
+});
+
+// (Optional) Show current time when popup opens
+chrome.storage.local.get(['ytTimeToday'], (data) => {
+  const ytTime = data.ytTimeToday || 0;
+  document.getElementById('timeDisplay').textContent = `Today's time: ${ytTime} min`;
+});
+
