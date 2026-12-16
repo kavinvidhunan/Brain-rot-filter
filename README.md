@@ -13,7 +13,7 @@ It combines:
 Growing up, I watched how many younger kids fell into content loops that were addictive and numbing — often fed to them by profit-driven algorithms. I emphasise on how this isn't just about content but about ethics, parenting, tech, and the future of learning.
 
 ###  About Me
-I'm **Kavin Vidhunan**, a student from Chennai, India, aspiring computer science enthusiast.
+I'm **Kavin Vidhunan**, a student from Chennai, India, aspiring computer science engineer.
 
 ### Features (Planned)
 - Content detection tools (based on metadata, thumbnails, and repetition)
