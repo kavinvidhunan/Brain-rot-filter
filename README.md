@@ -1,9 +1,6 @@
 # SynapSafe
 
-> **Protecting the next generation from algorithmic brainrot.**
-
-### What is SynapSafe?
-SynapSafe is a student-led initiative by **Kavin Vidhunan** to combat the spread of addictive, low-quality content ("brainrot") targeted at Gen Alpha and young Gen Z users on platforms like YouTube Kids.
+Student-led initiative to combat the spread of addictive, low-quality content ("brainrot") targeted at Gen Alpha and young Gen Z users on platforms like YouTube and Youtube Kids.
 
 It combines:
 -  Research into the causes and effects of brainrot content
@@ -11,25 +8,18 @@ It combines:
 -  AI fundamentals and ethical tech principles
 -  A vision for safer, healthier digital ecosystems
 - Open-source exploration of techniques used to filter media in a public platform
----
 
 ###  Why I’m Building This
 Growing up, I watched how many younger kids fell into content loops that were addictive and numbing — often fed to them by profit-driven algorithms. I emphasise on how this isn't just about content but about ethics, parenting, tech, and the future of learning.
 
----
-
 ###  About Me
-I'm **Kavin Vidhunan**, a student from Chennai, India, aspiring computer science enthusiast, researcher, and founder of SynapSafe. I believe tech should heal, not harm.
-
----
+I'm **Kavin Vidhunan**, a student from Chennai, India, aspiring computer science enthusiast.
 
 ### Features (Planned)
 - Content detection tools (based on metadata, thumbnails, and repetition)
 - A Discord community raising awareness
 - A research-backed paper and presentation
 - User education features and browser control tools
-
----
 
 ### How to use?
 
@@ -41,5 +31,3 @@ I'm **Kavin Vidhunan**, a student from Chennai, India, aspiring computer science
 - pin your extension (optional)
 - open it and select Enable focus mode
 - Enjoy healthy entertainment!
-
----
