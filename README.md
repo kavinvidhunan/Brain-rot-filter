@@ -30,4 +30,3 @@ I'm **Kavin Vidhunan**, a student from Chennai, India, aspiring computer science
 - click "load unpacked" and select the folder
 - pin your extension (optional)
 - open it and select Enable focus mode
-- Enjoy healthy entertainment!
