@@ -1,28 +1,20 @@
-# SynapSafe
-
-Student-led initiative to combat the spread of addictive, low-quality content ("brainrot") targeted at Gen Alpha and young Gen Z users on platforms like YouTube and Youtube Kids.
+### What?
+Free tool to help save attention spans, which algorithmicly learns your media consumption pattern and guide users to a healthier social media usage
 
 It combines:
--  Research into the causes and effects of brainrot content
--  A Chrome extension (in progress) that analyzes video patterns
--  AI fundamentals and ethical tech principles
--  A vision for safer, healthier digital ecosystems
 - Open-source exploration of techniques used to filter media in a public platform
+- Recognising patterns in media consumption by sorting youtube videos by genre
+- Hiding content from screen (locally) without interfering with your youtube account
 
-###  Why I’m Building This
-Growing up, I watched how many younger kids fell into content loops that were addictive and numbing — often fed to them by profit-driven algorithms. I emphasise on how this isn't just about content but about ethics, parenting, tech, and the future of learning.
-
-###  About Me
-I'm **Kavin Vidhunan**, a student from Chennai, India, aspiring computer science engineer.
+###  Why?
+This project was fuelled by my personal experience of witnessing many children losing their attention spans at a very young age due to extremely early exposure to rapidly monetising media algorithms, so without staying a witness, I put together the meager knowledge I had of computer science and "prompt engineering" to craft this simple filter.
 
 ### Features (Planned)
-- Content detection tools (based on metadata, thumbnails, and repetition)
-- A Discord community raising awareness
-- A research-backed paper and presentation
-- User education features and browser control tools
+- Content detection tools based on video metadata (Implemented already)
+- Statistics of how long have have you been watching and how many videos have been blocked (implemented)
+- Media recognition and summary of daily activity (planned)
 
 ### How to use?
-
 - Download the zip
 - Unzip the file
 - Go to chrome://extensions
