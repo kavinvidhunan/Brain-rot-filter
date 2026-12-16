@@ -22,3 +22,5 @@ This project was fuelled by my personal experience of witnessing many children l
 - click "load unpacked" and select the folder
 - pin your extension (optional)
 - open it and select Enable focus mode
+
+###### Note: Not affiliated to Youtube or Google
