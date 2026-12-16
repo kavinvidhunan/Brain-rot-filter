@@ -14,7 +14,7 @@ This project was fuelled by my personal experience of witnessing many children l
 - Statistics of how long have have you been watching and how many videos have been blocked (implemented)
 - Media recognition and summary of daily activity (planned)
 
-### How to use?
+### Tutorial (if you are a newbie)
 - Download the zip
 - Unzip the file
 - Go to chrome://extensions
